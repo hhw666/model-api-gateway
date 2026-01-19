@@ -1,0 +1,65 @@
+services:
+  api-service-npu:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile.npu
+    restart: always
+    privileged: true
+    volumes:
+    - /root/agent-deploy/models/model_saved:/home/HwHiAiUser/model
+    - ./config:/app/config
+    - ./logs:/app/logs
+    - /usr/local/Ascend/ascend-toolkit:/usr/local/Ascend/ascend-toolkit:ro
+    - /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro
+    - /usr/local/sbin:/usr/local/sbin:ro
+    - /etc/localtime:/etc/localtime
+    - /usr/local/dcmi:/usr/local/dcmi
+    - /usr/local/bin/npu-smi:/usr/local/bin/npu-smi
+    - /etc/ascend_install.info:/etc/ascend_install.info
+    - /usr/local/Ascend/firmware:/usr/local/Ascend/firmware:ro
+    - /usr/local/Ascend/add-ons:/usr/local/Ascend/add-ons:ro
+    - /root/.cache:/root/.cache
+    environment:
+    - CONFIG_DIR=/app/config
+    - PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+    - STRATEGY=service
+    devices:
+    - /dev/davinci_manager
+    - /dev/hisi_hdc
+    - /dev/devmm_svm
+    - /dev/davinci0
+    - /dev/davinci1
+    - /dev/davinci2
+    - /dev/davinci3
+    - /dev/davinci4
+    - /dev/davinci5
+    - /dev/davinci6
+    - /dev/davinci7
+    container_name: model-api-service-npu
+    networks:
+    - model-app-network
+    ports:
+    - 9507:8090
+  api-gateway-cpu:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile.cpu
+    restart: always
+    volumes:
+    - /root/agent-deploy/models/model_saved:/home/HwHiAiUser/model
+    - ./config:/app/config
+    - ./logs:/app/logs
+    environment:
+    - CONFIG_DIR=/app/config
+    - OPENBLAS_NUM_THREADS=24
+    - GOTO_NUM_THREADS=24
+    - OMP_NUM_THREADS=24
+    - STRATEGY=gateway
+    deploy:
+      resources:
+        limits:
+          cpus: '24'
+    container_name: model-api-gateway-cpu
+    network_mode: host
+    ports:
+    - 8090:8090

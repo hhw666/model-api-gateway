@@ -1,0 +1,28 @@
+version: 1
+disable_existing_loggers: False
+formatters:
+  simple:
+    format: "%(asctime)s - %(name)s - %(filename)s:%(lineno)d - %(levelname)s - %(message)s"
+handlers:
+  console:
+    class: logging.StreamHandler
+    level: DEBUG
+    formatter: simple
+    stream: ext://sys.stdout
+  file_handler:
+    class: logging.handlers.TimedRotatingFileHandler
+    level: INFO
+    formatter: simple
+    filename: ./logs/app.log
+    when: midnight
+    interval: 1
+    backupCount: 7
+    encoding: utf8
+loggers:
+  app: # 工程包名
+    level: DEBUG
+    handlers: [ console, file_handler ]
+    propagate: False
+root:
+  level: INFO
+  handlers: [ console, file_handler ]

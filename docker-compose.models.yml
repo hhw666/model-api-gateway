@@ -1,0 +1,184 @@
+services:
+  bge-reranker-large:
+    image: swr.cn-south-1.myhuaweicloud.com/ascendhub/mis-tei:7.1.T3-800I-A2-aarch64
+    container_name: npu-tei-service-bge-reranker-large
+    user: root
+    privileged: true
+    restart: always
+    environment:
+    - ASCEND_VISIBLE_DEVICES=0
+    - PROMETHEUS_PORT=9002
+    - AUTO_TRUNCATE=true
+    - MODEL_IDO=bge-reranker-large
+    - LISTEN_PORTO=9501
+    - ENABLE_BOOST=True
+    - MAX_CONCURRENT_REQUESTS=64
+    - MAX_CLIENT_BATCH_SIZE=128
+    - MAX_BATCH_TOKENS=65536
+    - PAYLOAD_LIMIT=104857600
+    - MAX_BATCH_REQUESTS=64
+    devices:
+    - /dev/davinci0:/dev/davinci0
+    - /dev/davinci0_manager:/dev/davinci0_manager
+    - /dev/hisi_hdc:/dev/hisi_hdc
+    - /dev/devmm_svm:/dev/devmm_svm
+    volumes:
+    - /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro
+    - /usr/local/sbin:/usr/local/sbin:ro
+    - /root/agent-deploy/models/model_saved:/home/HwHiAiUser/model
+    - ./config:/home/HwHiAiUser/config
+    - ./scripts:/home/HwHiAiUser/scripts
+    - ./env:/home/HwHiAiUser/env
+    ports:
+    - 9501:9501
+    networks:
+    - model-app-network
+    profiles:
+    - npu-tei
+    entrypoint:
+    - /home/HwHiAiUser/scripts/single_model_auto_start_npu.sh
+    deploy:
+      resources:
+        limits:
+          memory: 50G
+          cpus: '48'
+  bge-large-zh-v1.5:
+    image: swr.cn-south-1.myhuaweicloud.com/ascendhub/mis-tei:7.1.T3-800I-A2-aarch64
+    container_name: npu-tei-service-bge-large-zh-v1.5
+    user: root
+    privileged: true
+    restart: always
+    environment:
+    - ASCEND_VISIBLE_DEVICES=4
+    - PROMETHEUS_PORT=9005
+    - AUTO_TRUNCATE=true
+    - MODEL_IDO=bge-large-zh-v1.5
+    - LISTEN_PORTO=9504
+    - ENABLE_BOOST=True
+    - MAX_CONCURRENT_REQUESTS=64
+    - MAX_CLIENT_BATCH_SIZE=128
+    - MAX_BATCH_TOKENS=65536
+    - PAYLOAD_LIMIT=104857600
+    - MAX_BATCH_REQUESTS=64
+    devices:
+    - /dev/davinci4:/dev/davinci4
+    - /dev/davinci4_manager:/dev/davinci4_manager
+    - /dev/hisi_hdc:/dev/hisi_hdc
+    - /dev/devmm_svm:/dev/devmm_svm
+    volumes:
+    - /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro
+    - /usr/local/sbin:/usr/local/sbin:ro
+    - /root/agent-deploy/models/model_saved:/home/HwHiAiUser/model
+    - ./config:/home/HwHiAiUser/config
+    - ./scripts:/home/HwHiAiUser/scripts
+    - ./env:/home/HwHiAiUser/env
+    ports:
+    - 9504:9504
+    networks:
+    - model-app-network
+    profiles:
+    - npu-tei
+    entrypoint:
+    - /home/HwHiAiUser/scripts/single_model_auto_start_npu.sh
+    deploy:
+      resources:
+        limits:
+          memory: 50G
+          cpus: '48'
+  bge-m3:
+    image: swr.cn-south-1.myhuaweicloud.com/ascendhub/mis-tei:7.1.T3-800I-A2-aarch64
+    container_name: npu-tei-service-bge-m3
+    user: root
+    privileged: true
+    restart: always
+    environment:
+    - ASCEND_VISIBLE_DEVICES=4
+    - PROMETHEUS_PORT=9006
+    - AUTO_TRUNCATE=true
+    - MODEL_IDO=bge-m3
+    - LISTEN_PORTO=9505
+    - ENABLE_BOOST=True
+    - MAX_CONCURRENT_REQUESTS=64
+    - MAX_CLIENT_BATCH_SIZE=128
+    - MAX_BATCH_TOKENS=65536
+    - PAYLOAD_LIMIT=104857600
+    - MAX_BATCH_REQUESTS=64
+    devices:
+    - /dev/davinci4:/dev/davinci4
+    - /dev/davinci4_manager:/dev/davinci4_manager
+    - /dev/hisi_hdc:/dev/hisi_hdc
+    - /dev/devmm_svm:/dev/devmm_svm
+    volumes:
+    - /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro
+    - /usr/local/sbin:/usr/local/sbin:ro
+    - /root/agent-deploy/models/model_saved:/home/HwHiAiUser/model
+    - ./config:/home/HwHiAiUser/config
+    - ./scripts:/home/HwHiAiUser/scripts
+    - ./env:/home/HwHiAiUser/env
+    ports:
+    - 9505:9505
+    networks:
+    - model-app-network
+    profiles:
+    - npu-tei
+    entrypoint:
+    - /home/HwHiAiUser/scripts/single_model_auto_start_npu.sh
+    deploy:
+      resources:
+        limits:
+          memory: 50G
+          cpus: '48'
+  bge-m3-sparse:
+    image: swr.cn-south-1.myhuaweicloud.com/ascendhub/mis-tei:7.1.T3-800I-A2-aarch64
+    container_name: npu-tei-service-bge-m3-sparse
+    user: root
+    privileged: true
+    restart: always
+    environment:
+    - ASCEND_VISIBLE_DEVICES=7
+    - PROMETHEUS_PORT=9007
+    - AUTO_TRUNCATE=true
+    - MODEL_IDO=bge-m3
+    - LISTEN_PORTO=9506
+    - POOLING=splade
+    - ENABLE_BOOST=False
+    - MAX_CONCURRENT_REQUESTS=64
+    - MAX_CLIENT_BATCH_SIZE=128
+    - MAX_BATCH_TOKENS=8192
+    - PAYLOAD_LIMIT=209715200
+    - PYTORCH_NPU_ALLOC_CONF=max_split_size_mb:512
+    - TE_INFERENCE_DISABLE_MEMORY_PREALLOCATION=1
+    - NPU_MEMORY_FRACTION=0.9
+    - ASCEND_GLOBAL_LOG_LEVEL=3
+    - MAX_BATCH_REQUESTS=32
+    devices:
+    - /dev/davinci7:/dev/davinci7
+    - /dev/davinci7_manager:/dev/davinci7_manager
+    - /dev/hisi_hdc:/dev/hisi_hdc
+    - /dev/devmm_svm:/dev/devmm_svm
+    volumes:
+    - /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro
+    - /usr/local/sbin:/usr/local/sbin:ro
+    - /root/agent-deploy/models/model_saved:/home/HwHiAiUser/model
+    - ./config:/home/HwHiAiUser/config
+    - ./scripts:/home/HwHiAiUser/scripts
+    - ./env:/home/HwHiAiUser/env
+    ports:
+    - 9506:9506
+    networks:
+    - model-app-network
+    profiles:
+    - npu-tei
+    entrypoint:
+    - /home/HwHiAiUser/scripts/single_model_auto_start_npu.sh
+    deploy:
+      resources:
+        limits:
+          memory: 100G
+        reservations:
+          memory: 60G
+
+          # ASCEND_GLOBAL_LOG_LEVEL=3#对应ERROR级别，默认为ERROR级别
+
+          # ACL_OP_COMPILER_CACHE_MODE=enable#启用算子编译缓存。启用后可以避免针对相同编译参数及算子参数的算子重复编译，从而提升编译速度。
+

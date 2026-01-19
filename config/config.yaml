@@ -1,0 +1,74 @@
+models:
+  - name: "bge-reranker-base"
+    fullname: "BAAI/bge-reranker-base"
+    task: "reranking" # 模型类型type：rerank或embed
+    endpoint: "/rerank"
+    device: 4
+    device_type: "npu" # "cpu-tei" # 仅支持X86
+    # 私有测试支持
+
+  - name: "bge-reranker-large"
+    id: "bge-reranker-large"
+    fullname: "BAAI/bge-reranker-large"
+    host: "192.168.2.7"
+    device: 6
+    port: 9501
+    task: "reranking"
+    endpoint: "/rerank"
+    device_type: "npu-tei" # "cpu-tei" # "cuda" #
+    # 官方测试npu-tei已支持
+
+  - name: "bge-base-zh-v1.5"
+    fullname: "BAAI/bge-base-zh-v1.5"
+    task: "embeddings"
+    device: 6
+    device_type: "npu"
+
+  - name: "bge-small-zh-v1.5"
+    fullname: "BAAI/bge-small-zh-v1.5"
+    task: "embeddings"
+    device: 6
+    device_type: "npu"
+
+  - name: "bge-large-zh-v1.5"
+    id: "bge-large-zh-v1.5"
+    fullname: "BAAI/bge-large-zh-v1.5"
+    host: "192.168.2.7"
+    device: 6
+    port: 9504
+    task: "embeddings"
+    endpoint: "/embed"
+    device_type: "npu-tei"
+    # 官方测试npu-tei已支持
+
+  - name: "bge-m3"  # 同下载模型文件文件名
+    id: "bge-m3" # 要有唯一性
+    fullname: "BAAI/bge-m3"
+    host: "192.168.2.7"
+    device: 4
+    port: 9505
+    task: "embeddings"
+    endpoint: "/embed"
+    device_type: "npu-tei"
+    # 官方测试npu-tei已支持
+
+  - name: "bge-m3"
+    id: "bge-m3-sparse"
+    fullname: "BAAI/bge-m3"
+    host: "192.168.2.7"
+    device: 7
+    port: 9506
+    task: "sparse embeddings"
+    endpoint: "/embed_sparse"
+    device_type: "npu-tei"
+
+services: # 除了models中*-tei, 以及排除gateway中的device_type类型外, 还需要根据device_type构造的模型集成服务的端口, 注意一个npu或cuda服务均可以提供cpu方式的模型调用
+  - device_type: "npu"
+    host: "192.168.2.7"
+    port: 9507
+
+# API网关配置
+gateway:
+  device_type: "cpu"
+  port: 8090  # 统一对外端口
+  cpus: 24

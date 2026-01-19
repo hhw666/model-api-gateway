@@ -1,0 +1,76 @@
+include:
+  - docker-compose.models.yml
+  - docker-compose.gateway.yml
+networks:
+  model-app-network:  # 模型服务和网关服务共享同一个网络，确保能互通
+    driver: bridge
+
+#docker pull redis:latest
+#docker run -d --name redis-app -p 6379:6379 redis:latest
+#docker pull rabbitmq:latest
+#docker run -d --name rabbitmq-app -p 5672:5672 -p 15672:15672 rabbitmq:latest
+#rabbitmq-plugins enable rabbitmq_management
+
+#services:
+#  tei-service:
+#    image: swr.cn-south-1.myhuaweicloud.com/ascendhub/mis-tei:7.1.T3-800I-A2-aarch64
+#    # image: swr.cn-south-1.myhuaweicloud.com/ascendhub/mis-tei:7.1.RC1-800I-A2-aarch64
+#    container_name: tei-service
+#    user: root
+#    privileged: true
+#    environment:
+#      - ASCEND_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
+#      - ENABLE_BOOST=True
+#      - PROMETHEUS_PORT=9002
+#      - MAX_CONCURRENT_REQUESTS=16 # 并发数量,默认512
+#      - PAYLOAD_LIMIT=104857600 # 100MB
+#      - AUTO_TRUNCATE=true # 自动完成截断
+#    devices:
+#      - /dev/davinci0
+#      - /dev/davinci1
+#      - /dev/davinci2
+#      - /dev/davinci3
+#      - /dev/davinci4
+#      - /dev/davinci5
+#      - /dev/davinci6
+#      - /dev/davinci7
+#      - /dev/davinci_manager
+#      - /dev/hisi_hdc
+#      - /dev/devmm_svm
+#    volumes:
+#      - /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro
+#      - /usr/local/sbin:/usr/local/sbin:ro
+#      - /root/agent-deploy/models/model_saved:/home/HwHiAiUser/model # 挂载本地模型
+#      - ./config:/home/HwHiAiUser/config  # 挂载配置文件
+#      - ./scripts:/home/HwHiAiUser/scripts  # 挂载脚本
+#      - ./env:/home/HwHiAiUser/env # 挂载环境配置安装文件,如yq
+#    network_mode: host
+#    profiles: ["npu"]
+#    entrypoint: ["/home/HwHiAiUser/scripts/multi_models_auto_start_npu.sh"]
+#
+#  api-gateway:
+#    build: ./gateway
+#    container_name: tei-gateway
+#    volumes:
+#      - /root/agent-deploy/models/model_saved:/home/HwHiAiUser/model # 挂载本地模型
+#      # - D:/WorkSpace/AgentEngine-Kbase/model_saved:/home/HwHiAiUser/model # 挂载本地模型
+#      - ./config:/app/config  # 挂载配置文件到网关
+#      # - D:/WorkSpace/AgentEngine-Model/config:/app/config
+#    # 设置环境变量限制OpenBLAS线程数
+#    environment:
+#      - CONFIG_PATH=/app/config/config.yaml  # 配置文件路径
+#      - OPENBLAS_NUM_THREADS=64  # 核心配置,限制线程数<=128
+#      - GOTO_NUM_THREADS=64      # 兼容其他线性代数库
+#      - OMP_NUM_THREADS=64       # 限制OpenMP线程数（部分库依赖）
+#    # 限制容器CPU核心数（彻底避免线程超限）
+#    deploy:
+#      resources:
+#        limits:
+#          cpus: '16'  # 限制最多使用16个CPU核心（根据实际情况调整）
+#    ports:
+#      - "8090:8090"
+#    network_mode: host
+##    depends_on:
+##      - tei-service
+
+
